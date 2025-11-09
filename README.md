@@ -10,9 +10,8 @@
 - **Front-end**
   - **React**: 인터랙티브하고 효율적인 웹 애플리케이션을 만드는 데 최적화된 라이브러리.
   - **React Router**: 페이지 간 네비게이션을 관리하는 라이브러리.
-  
 - **Language**
-  - **JavaScript**: 프론트엔드 애플리케이션의 주 언어.
+
   - **TypeScript**: JavaScript에 정적 타입 검사와 객체지향적 기능을 추가하여 더 안전하고 유지보수가 쉬운 언어.
 
 - **Version Control**: Git, GitHub
@@ -20,7 +19,6 @@
 ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![ReactRouter](https://img.shields.io/badge/ReactRouter-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![github](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)
 
 <br />
@@ -28,9 +26,11 @@
 ## 📂 주요 기능
 
 - **회원가입/로그인**
+
   - 사용자는 이메일과 비밀번호로 회원가입 및 로그인
 
 - **할일 추가**
+
   - 사용자는 해야할 일을 추가함
   - 데드라인, 중요도, 난이도를 설정해 줄 수 있음
 
@@ -42,6 +42,7 @@
 ## Commit 컨벤션
 
 **Commit 태그 종류**
+
 ```
 feat : 새로운 기능 구현
 modify : 코드 수정 (기능의 변화가 있을 때)
@@ -61,6 +62,7 @@ chore : src 또는 test 파일을 수정하지 않는 기타 변경 사항 ( 빌
 <br />
 
 **Commit 메시지 형식**
+
 ```js
 #이슈 번호 [커밋 태그] 커밋 내용
 
@@ -73,6 +75,7 @@ chore : src 또는 test 파일을 수정하지 않는 기타 변경 사항 ( 빌
 ## Issue 컨벤션
 
 **Issue 태그 종류**
+
 ```
 feat : 기능 추가
 fix : 에러 수정, 버그 수정
@@ -86,6 +89,7 @@ chore : 그 외 작업 내용
 <br />
 
 **Issue 제목**
+
 ```js
 [커밋 태그] 커밋 내용
 
@@ -96,6 +100,7 @@ chore : 그 외 작업 내용
 <br />
 
 **브랜치 이름**
+
 ```
 feat/#이슈 번호-기능 이름
 
