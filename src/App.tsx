@@ -2,16 +2,14 @@ import React from "react";
 
 import LoginScreen from "./screen/LoginScreen";
 
-import { colors } from "./styles/color";
-
 function App() {
   return (
     <div
       style={{
-        width: "100vw",
+        maxWidth: "var(--default-width)",
         height: "100vh",
-        backgroundColor: colors["gray-800"],
-        boxSizing: "border-box",
+        backgroundColor: "var(--gray-800)",
+        margin: "0 auto",
       }}
     >
       <LoginScreen />
