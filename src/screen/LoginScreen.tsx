@@ -7,9 +7,7 @@ import styles from "./LoginScreen.module.css";
 export default function LoginScreen() {
   return (
     <div className={styles.loginContainer}>
-      <div>
-        <img src={Logo} alt="Queue Me Logo" className={styles.image} />
-      </div>
+      <img src={Logo} alt="Queue Me Logo" className={styles.image} />
 
       <p className={styles.title}>Queue Me</p>
 
