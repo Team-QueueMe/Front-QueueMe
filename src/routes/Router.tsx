@@ -4,6 +4,7 @@ import LoginScreen from '../screen/Login/LoginScreen';
 import CommunityScreen from '../screen/Community/CommunityScreen';
 import SettingScreen from '../screen/Setting/SettingScreen';
 import Layout from '../Layout';
+import MainScreen from '../screen/Main/MainScreen';
 
 export const router = createBrowserRouter([
   {
@@ -15,7 +16,7 @@ export const router = createBrowserRouter([
     children: [
       {
         path: '/',
-        element: <></>,
+        element: <MainScreen />,
       },
       {
         path: '/community',
