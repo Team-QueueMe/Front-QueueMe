@@ -10,7 +10,7 @@ function App() {
       style={{
         maxWidth: "var(--default-width)",
         height: "100vh",
-        backgroundColor: "var(--gray-800)",
+        backgroundColor: "var(--black)",
         margin: "0 auto",
       }}
     >
