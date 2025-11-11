@@ -2,6 +2,7 @@ import React from "react";
 
 import LoginScreen from "./screen/LoginScreen";
 import CommunityScreen from "./screen/CommunityScreen";
+import SettingScreen from "./screen/SettingScreen";
 
 function App() {
   return (
@@ -13,7 +14,7 @@ function App() {
         margin: "0 auto",
       }}
     >
-      <CommunityScreen />
+      <SettingScreen />
     </div>
   );
 }
