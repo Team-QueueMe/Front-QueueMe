@@ -1,7 +1,20 @@
-import React from 'react';
+import React from "react";
+
+import LoginScreen from "./screen/LoginScreen";
 
 function App() {
-  return <></>;
+  return (
+    <div
+      style={{
+        maxWidth: "var(--default-width)",
+        height: "100vh",
+        backgroundColor: "var(--gray-800)",
+        margin: "0 auto",
+      }}
+    >
+      <LoginScreen />
+    </div>
+  );
 }
 
 export default App;
