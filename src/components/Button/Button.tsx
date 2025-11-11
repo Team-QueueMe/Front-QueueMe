@@ -1,15 +1,16 @@
-import React, { ButtonHTMLAttributes } from 'react';
+import type { ButtonHTMLAttributes } from 'react';
+import styles from './Button.module.css';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'tertiary';
+  variant?: 'primary' | 'secondary';
 }
 
-const Button = ({ variant = 'primary', ...props }: ButtonProps) => {
+export default function Button({ variant = 'primary', ...props }: ButtonProps) {
   return (
-    <button type="button" {...props}>
-      {props.children}
-    </button>
+    <button
+      type="button"
+      className={`${styles.button} ${styles[variant]}`}
+      {...props}
+    />
   );
-};
-
-export default Button;
+}

@@ -1,7 +1,13 @@
-import React from 'react';
+import Button from './components/Button/Button';
+import './styles/global.css';
 
 function App() {
-  return <></>;
+  return (
+    <>
+      <Button>Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+    </>
+  );
 }
 
 export default App;
