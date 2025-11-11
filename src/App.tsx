@@ -1,7 +1,8 @@
 import React from "react";
 
-import LoginScreen from "./screen/LoginScreen";
-import CommunityScreen from "./screen/CommunityScreen";
+import LoginScreen from "./screen/Login/LoginScreen";
+import CommunityScreen from "./screen/Community/CommunityScreen";
+import SettingScreen from "./screen/Setting/SettingScreen";
 
 function App() {
   return (
@@ -9,11 +10,11 @@ function App() {
       style={{
         maxWidth: "var(--default-width)",
         height: "100vh",
-        backgroundColor: "var(--gray-800)",
+        backgroundColor: "var(--black)",
         margin: "0 auto",
       }}
     >
-      <CommunityScreen />
+      <SettingScreen />
     </div>
   );
 }
