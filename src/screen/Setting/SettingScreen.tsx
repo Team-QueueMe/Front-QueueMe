@@ -1,8 +1,8 @@
 import React from "react";
 
-import ProfileCard from "../component/ProfileCard";
-import IconButton from "../component/IconButton";
-import Logout from "../asset/icon/logout.png";
+import ProfileCard from "./components/ProfileCard";
+import IconButton from "./components/IconButton";
+import Logout from "../../asset/icon/logout.png";
 import styles from "./SettingScreen.module.css";
 
 export default function SettingScreen() {

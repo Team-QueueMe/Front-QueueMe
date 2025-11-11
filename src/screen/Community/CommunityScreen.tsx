@@ -1,6 +1,6 @@
 import React from "react";
 
-import ProgressCard from "../component/ProgressCard";
+import ProgressCard from "./components/ProgressCard";
 import styles from "./CommunityScreen.module.css";
 
 export default function CommunityScreen() {

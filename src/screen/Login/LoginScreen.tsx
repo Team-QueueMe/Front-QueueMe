@@ -1,7 +1,7 @@
 import React from "react";
 
-import Logo from "../asset/image/logo.png";
-import Google from "../asset/icon/google.png";
+import Logo from "../../asset/image/logo.png";
+import Google from "../../asset/icon/google.png";
 import styles from "./LoginScreen.module.css";
 
 export default function LoginScreen() {
