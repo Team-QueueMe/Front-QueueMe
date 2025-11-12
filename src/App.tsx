@@ -1,8 +1,6 @@
 import React from "react";
-
-import LoginScreen from "./screen/Login/LoginScreen";
-import CommunityScreen from "./screen/Community/CommunityScreen";
-import SettingScreen from "./screen/Setting/SettingScreen";
+import './styles/global.css';
+import LoginScreen from "./screen/LoginScreen";
 
 function App() {
   return (
