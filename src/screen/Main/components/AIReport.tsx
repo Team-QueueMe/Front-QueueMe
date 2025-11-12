@@ -1,5 +1,5 @@
-import React from 'react';
 import styles from './AIReport.module.css';
+import Button from '../../../components/Button/Button';
 
 export default function AIReport() {
   return (
@@ -11,11 +11,13 @@ export default function AIReport() {
           deep work.
         </p>
         <div className={styles.buttonContainer}>
-          <button>Accept</button>
-          <button>Skip</button>
+          <Button>Accept</Button>
+          <Button variant="secondary">Skip</Button>
         </div>
       </section>
-      <button>Generate AI Todo</button>
+      <Button style={{ height: '35px', fontSize: '14px' }}>
+        Generate AI Todo
+      </Button>
     </div>
   );
 }
