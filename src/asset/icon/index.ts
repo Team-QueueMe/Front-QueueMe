@@ -7,3 +7,4 @@ export { default as IcCircle } from './circle.svg?react';
 export { default as IcTriangle } from './triangle.svg?react';
 export { default as IcFilledCircle } from './circle-filled.svg?react';
 export { default as IcFilledTriangle } from './triangle-filled.svg?react';
+export { default as IcLogOut } from './logout.svg?react';
