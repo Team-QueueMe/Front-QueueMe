@@ -1,6 +1,7 @@
-import React from "react";
+import React from 'react';
+import { RouterProvider } from 'react-router';
+import { router } from './routes/Router';
 import './styles/global.css';
-import LoginScreen from "./screen/LoginScreen";
 
 function App() {
   return (
@@ -12,7 +13,7 @@ function App() {
         margin: "0 auto",
       }}
     >
-      <SettingScreen />
+      <RouterProvider router={router} />
     </div>
   );
 }
