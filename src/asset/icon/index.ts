@@ -3,3 +3,7 @@ export { default as IcCalendar } from './calendar.svg?react';
 export { default as IcUser } from './users.svg?react';
 export { default as IcSetting } from './setting.svg?react';
 export { default as IcLogo } from './logo.svg?react';
+export { default as IcCircle } from './circle.svg?react';
+export { default as IcTriangle } from './triangle.svg?react';
+export { default as IcFilledCircle } from './circle-filled.svg?react';
+export { default as IcFilledTriangle } from './triangle-filled.svg?react';
