@@ -1,0 +1,31 @@
+.footer {
+  position: fixed;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: var(--default-width);
+  height: 53px;
+  background-color: var(--black);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  padding: 10px;
+  cursor: pointer;
+  color: var(--gray-100);
+
+  &,
+  & * {
+    stroke: currentColor;
+  }
+
+  &:hover {
+    color: var(--primary-100);
+  }
+}
+
+.active {
+  color: var(--primary-100);
+}
