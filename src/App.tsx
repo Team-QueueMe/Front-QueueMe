@@ -13,7 +13,7 @@ function App() {
         margin: "0 auto",
       }}
     >
-      <SettingScreen />
+      <RouterProvider router={router} />
     </div>
   );
 }
