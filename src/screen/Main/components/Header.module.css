@@ -1,3 +1,9 @@
+.logoText {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+}
+
 .header {
   position: fixed;
   display: flex;
