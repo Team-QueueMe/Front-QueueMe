@@ -30,27 +30,22 @@ const CATEGORY_COLOR: Record<Category, string> = {
   ETC: colors['red'],
 };
 
+type Status = 'none' | 'completed' | 'pending';
+
 export default function TodoItem({
   todoTitle,
   dueDate,
   priority,
   category,
 }: TodoItemProps) {
-  const [isCompleted, setIsCompleted] = useState(false);
-  const [isPending, setIsPending] = useState(false);
+  const [status, setStatus] = useState<Status>('none');
 
   const handleToggleCompleted = () => {
-    setIsCompleted((prev) => {
-      const next = !prev;
-      if (next) {
-        setIsPending(true);
-      }
-      return next;
-    });
+    setStatus((prev) => (prev === 'completed' ? 'none' : 'completed'));
   };
 
   const handleTogglePending = () => {
-    setIsPending((prev) => !prev);
+    setStatus((prev) => (prev === 'pending' ? 'none' : 'pending'));
   };
 
   return (
@@ -61,7 +56,7 @@ export default function TodoItem({
           style={{ backgroundColor: CATEGORY_COLOR[category] }}
         ></div>
         <div className={styles.iconContainer}>
-          {isCompleted ? (
+          {status === 'completed' ? (
             <IcFilledCircle
               className={styles.filledIcon}
               onClick={handleToggleCompleted}
@@ -69,7 +64,7 @@ export default function TodoItem({
           ) : (
             <IcCircle className={styles.icon} onClick={handleToggleCompleted} />
           )}
-          {isPending ? (
+          {status === 'pending' ? (
             <IcFilledTriangle
               className={styles.filledIcon}
               onClick={handleTogglePending}
