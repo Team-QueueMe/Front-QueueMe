@@ -7,13 +7,13 @@ function App() {
   return (
     <div
       style={{
-        maxWidth: 'var(--default-width)',
-        height: '100vh',
-        backgroundColor: 'var(--black)',
-        margin: '0 auto',
+        maxWidth: "var(--default-width)",
+        height: "100vh",
+        backgroundColor: "var(--black)",
+        margin: "0 auto",
       }}
     >
-      <RouterProvider router={router} />
+      <SettingScreen />
     </div>
   );
 }
