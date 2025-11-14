@@ -1,15 +1,22 @@
 import type { InputHTMLAttributes } from 'react';
 import styles from './Input.module.css';
 
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  rightIcon?: React.ReactNode;
+  className?: string;
+}
+
 export default function Input({
-  type,
+  type = 'text',
   placeholder,
   value,
-  onChange,
+  onChange = () => {},
+  rightIcon,
+  className,
   ...props
-}: InputHTMLAttributes<HTMLInputElement>) {
+}: InputProps) {
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${className}`}>
       <input
         type={type}
         placeholder={placeholder}
@@ -18,6 +25,7 @@ export default function Input({
         className={styles.input}
         {...props}
       />
+      {rightIcon && <div className={styles.rightIcon}>{rightIcon}</div>}
     </div>
   );
 }
