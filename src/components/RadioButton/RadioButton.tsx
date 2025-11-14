@@ -24,7 +24,7 @@ export function RadioButton({
   ...props
 }: RadioButtonProps) {
   return (
-    <button className={styles.radioButton}>
+    <button type="button" className={styles.radioButton}>
       <input
         className={styles.input}
         type="radio"
