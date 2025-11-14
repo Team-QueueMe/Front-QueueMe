@@ -1,0 +1,75 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--default-width);
+  max-height: 80dvh;
+  box-sizing: border-box;
+  padding: 12px 16px 40px 16px;
+  background: var(--background, #111214);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  border: 1px solid var(--gray-700);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.3);
+  max-height: 80vh;
+  overflow-y: visible;
+  animation: slideUp 280ms ease-out forwards;
+}
+
+.divider {
+  width: 104px;
+  height: 3px;
+  border: none;
+  background-color: var(--gray-700);
+  margin: 8px auto 43px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.background {
+  position: fixed;
+  display: flex;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.fieldLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-50);
+}
+
+.dueDateInput.dueDateInput {
+  width: 180px;
+}
+
+.createTaskButton {
+  width: fit-content;
+  font-size: 16px;
+  margin-top: 30px;
+  padding: 15px;
+  align-self: flex-end;
+  border-radius: 12px;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
