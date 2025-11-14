@@ -5,6 +5,18 @@ import { RadioGroup } from '../RadioButton/RadioButton';
 import { useState, type FormEvent } from 'react';
 import Input from '../Input/Input';
 import TextArea from '../TextArea/TextArea';
+import { formatDate } from '../../utils/format';
+
+type Priority = 'urgent' | 'high' | 'medium' | 'low';
+type Category = 'work' | 'study' | 'event' | 'etc';
+
+interface Fields {
+  taskName: string;
+  description: string;
+  priority: Priority;
+  category: Category;
+  dueDate: string;
+}
 
 interface AddTaskBottomSheetProps {
   onSubmit: () => void;
@@ -15,11 +27,11 @@ export default function AddTaskBottomSheet({
   onSubmit,
   onClose,
 }: AddTaskBottomSheetProps) {
-  const [fields, setFields] = useState({
+  const [fields, setFields] = useState<Fields>({
     taskName: '',
     description: '',
-    priority: 'Urgent',
-    category: 'Work',
+    priority: 'urgent',
+    category: 'work',
     dueDate: '',
   });
 
@@ -75,11 +87,16 @@ export default function AddTaskBottomSheet({
                 Task Priority
               </label>
               <RadioGroup
-                options={['Urgent', 'High', 'Medium', 'Low']}
+                options={[
+                  { label: 'Urgent', value: 'urgent' },
+                  { label: 'High', value: 'high' },
+                  { label: 'Medium', value: 'medium' },
+                  { label: 'Low', value: 'low' },
+                ]}
                 value={fields.priority}
                 name="priority"
                 onChange={(value) => {
-                  setFields({ ...fields, priority: value });
+                  setFields({ ...fields, priority: value as Priority });
                 }}
               />
             </div>
@@ -88,11 +105,16 @@ export default function AddTaskBottomSheet({
                 Category
               </label>
               <RadioGroup
-                options={['Work', 'Study', 'Event', 'ETC']}
+                options={[
+                  { label: 'Work', value: 'work' },
+                  { label: 'Study', value: 'study' },
+                  { label: 'Event', value: 'event' },
+                  { label: 'ETC', value: 'etc' },
+                ]}
                 value={fields.category}
                 name="category"
                 onChange={(value) => {
-                  setFields({ ...fields, category: value });
+                  setFields({ ...fields, category: value as Category });
                 }}
               />
             </div>
@@ -106,7 +128,10 @@ export default function AddTaskBottomSheet({
                 value={fields.dueDate}
                 className={styles.dueDateInput}
                 onChange={(e) =>
-                  setFields({ ...fields, dueDate: e.target.value })
+                  setFields({
+                    ...fields,
+                    dueDate: formatDate(e.target.value),
+                  })
                 }
                 rightIcon={<IcCalendar width={20} height={20} />}
               />
