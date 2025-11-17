@@ -1,0 +1,24 @@
+.logoText {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.header {
+  position: fixed;
+  display: flex;
+  top: 0;
+  width: var(--default-width);
+  padding: 48px 16px 16px 16px;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+  height: 84px;
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.logo {
+  width: 20px;
+  height: 20px;
+}

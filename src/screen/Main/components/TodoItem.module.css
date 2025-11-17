@@ -1,0 +1,67 @@
+.todoTitle {
+  min-width: 148px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gray-50);
+}
+
+.wrapper {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--gray-800);
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  border-radius: 8px 0 0 8px;
+  background-color: var(--primary-100);
+}
+
+.infoLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.infoContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dueDate {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gray-100);
+}
+
+.iconContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  cursor: pointer;
+  box-sizing: content-box;
+}
+
+.filledIcon {
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  cursor: pointer;
+  box-sizing: content-box;
+}

@@ -1,0 +1,31 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionWrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 8px;
+  border-radius: 12px;
+  background-color: var(--gray-900);
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.description {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gray-100);
+}
+
+.buttonContainer {
+  display: flex;
+  gap: 8px;
+}

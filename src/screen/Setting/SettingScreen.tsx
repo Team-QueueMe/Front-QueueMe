@@ -1,9 +1,7 @@
-import React from "react";
-
-import ProfileCard from "./components/ProfileCard";
-import IconButton from "./components/IconButton";
-import Logout from "../../asset/icon/logout.png";
-import styles from "./SettingScreen.module.css";
+import ProfileCard from './components/ProfileCard';
+import styles from './SettingScreen.module.css';
+import Button from '../../components/Button/Button';
+import { IcLogOut } from '../../asset/icon';
 
 export default function SettingScreen() {
   return (
@@ -11,19 +9,17 @@ export default function SettingScreen() {
       <p className={styles.title}>Settings</p>
       <div className={styles.settingBarContainer}>
         <ProfileCard
-          name={"Aria Montgomery"}
-          email={"aria.montgomery@example.com"}
+          name={'Aria Montgomery'}
+          email={'aria.montgomery@example.com'}
         />
         <div className={styles.logoutContainer}>
-          <IconButton
-            icon={Logout}
-            text={"Log Out"}
-            style={{
-              color: "var(--red)",
-              backgroundColor: "var(--gray-800)",
-              border: "1px solid var(--gray-700)",
-            }}
-          />
+          <Button
+            variant="secondary"
+            style={{ color: 'var(--red)', fontSize: '15px' }}
+          >
+            <IcLogOut />
+            Log Out
+          </Button>
         </div>
       </div>
     </div>
