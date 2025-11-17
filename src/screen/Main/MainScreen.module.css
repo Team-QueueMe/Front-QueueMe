@@ -1,0 +1,44 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 0 16px;
+  padding-top: 84px;
+  height: 100vh;
+}
+
+.progressWrapper {
+  display: flex;
+  gap: 38px;
+  align-items: center;
+}
+
+.progressTitle {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.progressPercentage {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--primary-100);
+}
+
+.todoTitle {
+  margin-bottom: 5px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.todoList {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 80px;
+  gap: 12px;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}

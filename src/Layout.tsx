@@ -3,6 +3,7 @@ import Footer from './components/Footer/Footer';
 import FloatingButton from './components/FloatingButton/FloatingButton';
 import { useState } from 'react';
 import AddTaskBottomSheet from './components/AddTaskBottomSheet/AddTaskBottomSheet';
+import Header from './screen/Main/components/Header';
 
 export default function Layout() {
   const [isAddTaskBottomSheetOpen, setIsAddTaskBottomSheetOpen] =
@@ -21,6 +22,7 @@ export default function Layout() {
 
   return (
     <>
+      {isMainPage && <Header />}
       <Outlet />
       <Footer />
       {(isMainPage || isCalendarPage) && (
