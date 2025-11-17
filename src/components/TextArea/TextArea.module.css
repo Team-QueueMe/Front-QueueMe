@@ -1,0 +1,32 @@
+.wrapper {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: 12px;
+  gap: 20px;
+  background-color: var(--gray-800);
+  border: none;
+  border-radius: 8px;
+  transition: outline 0.2s ease-in-out;
+
+  &:focus-within {
+    outline: 1px solid var(--gray-600);
+  }
+}
+
+.textarea {
+  width: 100%;
+  border: none;
+  background-color: var(--gray-800);
+  color: var(--gray-100);
+  font-size: 16px;
+  resize: none;
+
+  &::placeholder {
+    color: var(--gray-600);
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
