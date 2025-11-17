@@ -1,0 +1,14 @@
+.profileContainer {
+  display: flex;
+  flex-direction: column;
+  padding: 0 26px;
+}
+.name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+}
+.email {
+  font-size: 14px;
+  color: var(--gray-100);
+}
