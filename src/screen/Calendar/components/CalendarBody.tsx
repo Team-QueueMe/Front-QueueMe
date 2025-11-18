@@ -1,6 +1,7 @@
 import styles from './CalendarBody.module.css';
 import { TODO_INFOS } from '../../../constants/dummy';
 import { formatHour, getTodoPosition } from '../utils/calendar';
+import Todo from './Todo';
 
 export default function CalendarBody() {
   const hours = Array.from({ length: 24 }, (_, idx) => idx);
@@ -20,21 +21,13 @@ export default function CalendarBody() {
           const Icon = todo.icon;
 
           return (
-            <article
+            <Todo
               key={todo.id}
-              className={`${styles.todoCard} ${
-                todo.outlined ? styles.todoOutlined : ''
-              }`}
-              style={{ top, height }}
-            >
-              <Icon className={styles.icon} />
-              <div>
-                <p className={styles.title}>{todo.title}</p>
-                <span className={styles.description}>
-                  {todo.note ?? `${todo.start} - ${todo.end}`}
-                </span>
-              </div>
-            </article>
+              top={top}
+              height={height}
+              Icon={Icon}
+              todo={todo}
+            />
           );
         })}
       </div>

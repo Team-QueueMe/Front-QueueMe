@@ -56,7 +56,7 @@ export const DUMMY_TODOS: TodoItemData[] = [
   },
 ];
 
-type TodoInfo = {
+export type TodoInfo = {
   id: string;
   title: string;
   start: string; // HH:mm
