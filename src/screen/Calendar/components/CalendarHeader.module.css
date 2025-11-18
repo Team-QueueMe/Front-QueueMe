@@ -12,8 +12,12 @@
 }
 
 .header {
+  position: fixed;
   display: flex;
   align-items: center;
+  width: var(--default-width);
   padding: 20px 16px 12px 16px;
   gap: 16px;
+  background-color: var(--black);
+  z-index: 100;
 }
