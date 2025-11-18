@@ -1,3 +1,6 @@
+import { IcCalendar, IcProposal, IcUser } from '../asset/icon';
+import type { Category } from '../screen/Main/types';
+
 export type Priority = 'High' | 'Medium' | 'Low';
 
 export interface TodoItemData {
@@ -50,5 +53,45 @@ export const DUMMY_TODOS: TodoItemData[] = [
     dueDate: 'Due Next Week',
     priority: 'Low',
     category: 'ETC',
+  },
+];
+
+type TodoInfo = {
+  id: string;
+  title: string;
+  start: string; // HH:mm
+  end: string; // HH:mm
+  outlined?: boolean;
+  note?: string;
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+  category: Category;
+};
+
+export const TODO_INFOS: TodoInfo[] = [
+  {
+    id: '1',
+    title: 'Algorithm Study',
+    start: '09:00',
+    end: '10:00',
+    icon: IcCalendar,
+    category: 'Study',
+  },
+  {
+    id: '2',
+    title: 'Meeting',
+    start: '10:00',
+    end: '11:00',
+    icon: IcUser,
+    category: 'Work',
+  },
+  {
+    id: '3',
+    title: 'Draft project proposal',
+    start: '11:00',
+    end: '11:45',
+    icon: IcProposal,
+    outlined: true,
+    note: 'Est. 45 minutes',
+    category: 'Event',
   },
 ];
