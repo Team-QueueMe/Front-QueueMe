@@ -17,4 +17,5 @@
   overflow-y: scroll;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  padding-bottom: var(--default-bar-height);
 }
