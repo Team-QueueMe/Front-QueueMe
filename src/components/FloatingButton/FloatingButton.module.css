@@ -1,0 +1,27 @@
+.button {
+  position: fixed;
+  bottom: 90px;
+  right: max(20px, calc((100vw - var(--default-width)) / 2 + 20px));
+  width: 56px;
+  height: 56px;
+  background-color: var(--primary-100);
+  border-radius: 99px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--primary-200);
+  }
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  color: var(--white);
+  box-sizing: content-box;
+}
