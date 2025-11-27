@@ -9,3 +9,6 @@ export { default as IcTriangle } from './triangle.svg?react';
 export { default as IcFilledCircle } from './circle-filled.svg?react';
 export { default as IcFilledTriangle } from './triangle-filled.svg?react';
 export { default as IcLogOut } from './logout.svg?react';
+export { default as IcLeftArrow } from './left-arrow.svg?react';
+export { default as IcRightArrow } from './right-arrow.svg?react';
+export { default as IcProposal } from './proposal.svg?react';

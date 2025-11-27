@@ -1,0 +1,10 @@
+.container {
+  width: var(--default-width);
+  min-height: 100vh;
+  background-color: var(--black);
+  color: var(--white);
+  height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
