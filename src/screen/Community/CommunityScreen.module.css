@@ -19,3 +19,12 @@
   -ms-overflow-style: none;
   padding-bottom: var(--default-bar-height);
 }
+.input {
+  width: calc(var(--default-width)-60px);
+  left: calc((100vw - var(--default-width)) / 2 + 30px);
+  right: calc((100vw - var(--default-width)) / 2 + 30px);
+  position: fixed;
+  bottom: var(--default-bar-height);
+  z-index: 10;
+  border: white 1px solid;
+}

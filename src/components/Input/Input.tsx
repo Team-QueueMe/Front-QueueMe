@@ -1,22 +1,31 @@
-import React, { useState } from 'react';
+import type { InputHTMLAttributes } from 'react';
 import styles from './Input.module.css';
 
-export default function Input() {
-  const [input, setInput] = useState('');
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  rightIcon?: React.ReactNode;
+  className?: string;
+}
+
+export default function Input({
+  type = 'text',
+  placeholder,
+  value,
+  onChange = () => {},
+  rightIcon,
+  className,
+  ...props
+}: InputProps) {
   return (
-    <div className={styles.inputContainer}>
-      <div className={styles.inputBar}>
-        <input
-          value={input}
-          onChange={(e) => {
-            setInput(e.target.value);
-          }}
-          className={styles.input}
-        />
-        <div className={styles.submitBtn}>
-          <p className={styles.submitText}>Submit</p>
-        </div>
-      </div>
+    <div className={`${styles.wrapper} ${className}`}>
+      <input
+        type={type}
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+        className={styles.input}
+        {...props}
+      />
+      {rightIcon && <div className={styles.rightIcon}>{rightIcon}</div>}
     </div>
   );
 }

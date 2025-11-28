@@ -1,35 +1,32 @@
-.inputContainer {
-  max-width: var(--default-width);
-  left: calc((100vw - var(--default-width)) / 2 + 30px);
-  right: calc((100vw - var(--default-width)) / 2 + 30px);
-  position: fixed;
-  bottom: var(--default-bar-height);
-  z-index: 10;
-}
-.inputBar {
-  height: 30px;
+.wrapper {
   display: flex;
-  gap: 5px;
-  flex-direction: row;
-}
-.input {
-  flex: 1;
-  border-radius: 8px;
-}
-.input:focus {
-  outline: none;
-  border: none;
-}
-.submitBtn {
-  width: 50px;
-  height: 30px;
-  display: flex;
-  justify-content: center;
+  width: 100%;
   align-items: center;
-  background-color: var(--gray-600);
+  padding: 12px;
+  gap: 20px;
+  background-color: var(--gray-800);
+  border: none;
   border-radius: 8px;
-  color: white;
+  transition: outline 0.2s ease-in-out;
+
+  &:focus-within {
+    outline: 1px solid var(--gray-600);
+  }
 }
-.submitText {
-  font-size: 13px;
+
+.input {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background-color: var(--gray-800);
+  color: var(--gray-100);
+  font-size: 16px;
+
+  &::placeholder {
+    color: var(--gray-600);
+  }
+
+  &:focus {
+    outline: none;
+  }
 }
