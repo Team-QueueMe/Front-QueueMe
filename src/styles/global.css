@@ -48,6 +48,7 @@ li {
 
   /*box model*/
   --default-width: 385px;
+  --default-bar-height: 53px;
 }
 html,
 body {

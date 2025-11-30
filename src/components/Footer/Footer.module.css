@@ -5,7 +5,7 @@
   justify-content: space-around;
   align-items: center;
   width: var(--default-width);
-  height: 53px;
+  height: var(--default-bar-height);
   background-color: var(--black);
 }
 
