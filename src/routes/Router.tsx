@@ -5,6 +5,7 @@ import SettingScreen from '../screen/Setting/SettingScreen';
 import Layout from '../Layout';
 import MainScreen from '../screen/Main/MainScreen';
 import CalendarScreen from '../screen/Calendar/CalendarScreen';
+import AuthSuccess from '../screen/Login/AuthSuccess';
 
 export const router = createBrowserRouter([
   {
@@ -29,6 +30,10 @@ export const router = createBrowserRouter([
       {
         path: '/setting',
         element: <SettingScreen />,
+      },
+      {
+        path: '/auth/success',
+        element: <AuthSuccess />,
       },
     ],
   },
