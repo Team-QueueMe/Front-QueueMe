@@ -11,3 +11,7 @@ export const logout = async () => {
   localStorage.clear();
   return result;
 };
+export const getUser = async () => {
+  const result = await authAxios.get('api/user');
+  return result.data;
+};

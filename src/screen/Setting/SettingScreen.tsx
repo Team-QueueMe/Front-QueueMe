@@ -1,20 +1,23 @@
 import { useNavigate } from 'react-router';
+import { useQuery } from '@tanstack/react-query';
+
 import ProfileCard from './components/ProfileCard';
-import { logout } from '../../apis';
+import { logout, getUser } from '../../apis';
 import styles from './SettingScreen.module.css';
 import Button from '../../components/Button/Button';
 import { IcLogOut } from '../../asset/icon';
 
 export default function SettingScreen() {
   const navigate = useNavigate();
+  const { data, error, isLoading } = useQuery({
+    queryKey: ['user'],
+    queryFn: getUser,
+  });
   return (
     <div className={styles.settingContainer}>
       <p className={styles.title}>Settings</p>
       <div className={styles.settingBarContainer}>
-        <ProfileCard
-          name={'Aria Montgomery'}
-          email={'aria.montgomery@example.com'}
-        />
+        <ProfileCard name={data?.name} email={data?.email} />
         <div
           className={styles.logoutContainer}
           onClick={async () => {
