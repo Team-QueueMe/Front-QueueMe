@@ -9,9 +9,9 @@ const defaultAxios = axios.create({
 
 const authAxios = axios.create({
   baseURL: 'http://localhost:8000',
+  withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
-    withCredentials: true,
   },
 });
 authAxios.interceptors.request.use(
