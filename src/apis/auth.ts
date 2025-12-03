@@ -7,7 +7,7 @@ export const getLoginInfo = async (gOAuth: string) => {
   return await defaultAxios.get(`/api/google-auth?code=${gOAuth}`);
 };
 export const logout = async () => {
-  const result = await authAxios.post('api/api/logout');
+  const result = await authAxios.post('api/logout');
   localStorage.clear();
   return result;
 };
