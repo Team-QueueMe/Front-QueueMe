@@ -61,7 +61,7 @@ export default function CommunityScreen() {
         }}
         onKeyDown={async (e) => {
           if (e.key === 'Enter') {
-            await postCommunity({ user_name: '뿡쓰뿡쓰', message: input });
+            await postCommunity({ message: input });
             setInput('');
           }
         }}
