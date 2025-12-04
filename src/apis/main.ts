@@ -23,6 +23,13 @@ export interface PatchProgressResponse {
   tasks: GetTaskResponse[];
 }
 
+export interface GetRecommendationResponse {
+  date: string;
+  message: string;
+  recommended_tasks: GetTaskResponse[];
+}
+
+// 오늘 task 조회
 export const getTasks = async (): Promise<GetTaskResponse[]> => {
   const response = await authAxios.get('/api/tasks', {
     params: {
@@ -36,6 +43,7 @@ export const getTasks = async (): Promise<GetTaskResponse[]> => {
   return response.data;
 };
 
+// 진행도 patch
 export const patchProgress = async (
   task_id: number,
   status: Status,
@@ -50,3 +58,9 @@ export const getSummary = async () => {
   const response = await authAxios.get('/api/daily/summary');
   return response.data;
 };
+
+export const getRecommendation =
+  async (): Promise<GetRecommendationResponse> => {
+    const response = await authAxios.get('/api/schedule/recommendation');
+    return response.data;
+  };

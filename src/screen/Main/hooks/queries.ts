@@ -1,7 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { Status } from '../types';
-import { getSummary, getTasks, patchProgress } from '../../../apis/main';
+import {
+  getRecommendation,
+  getSummary,
+  getTasks,
+  patchProgress,
+} from '../../../apis/main';
 
 export const useGetTasks = () => {
   return useQuery({
@@ -25,5 +30,12 @@ export const useGetSummary = () => {
   return useQuery({
     queryKey: ['summary'],
     queryFn: getSummary,
+  });
+};
+
+export const useGetRecommendation = () => {
+  return useQuery({
+    queryKey: ['recommendation'],
+    queryFn: getRecommendation,
   });
 };

@@ -1,15 +1,18 @@
 import styles from './AIReport.module.css';
 import Button from '../../../components/Button/Button';
+import { useGetRecommendation } from '../hooks/queries';
 
 export default function AIReport() {
+  const { data: recommendation } = useGetRecommendation();
+  const task = recommendation?.recommended_tasks;
+
   return (
     <div className={styles.wrapper}>
       <section className={styles.sectionWrapper}>
-        <h1 className={styles.title}>Write Report · 09:00 – 10:00</h1>
-        <p className={styles.description}>
-          AI reasoning: Morning focus levels are highest, making it ideal for
-          deep work.
-        </p>
+        <h1 className={styles.title}>
+          {task?.[0]?.name} · {recommendation?.date} – {task?.[0]?.due_date}
+        </h1>
+        <p className={styles.description}>{task?.[0]?.description}</p>
         <div className={styles.buttonContainer}>
           <Button>Accept</Button>
           <Button variant="secondary">Skip</Button>
