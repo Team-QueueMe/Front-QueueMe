@@ -1,9 +1,9 @@
-import { authAxios } from '../../../axios';
-import type { Status } from '../types';
+import { authAxios } from '../axios';
+import type { Status } from '../screen/Main/types';
 import type {
   Priority as ApiPriority,
   Category as ApiCategory,
-} from '../../../types';
+} from '../types';
 
 interface TaskResponse {
   id: number;
