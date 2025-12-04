@@ -61,6 +61,7 @@ export const useAcceptRecommendation = () => {
     mutationFn: acceptRecommendation,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['recommendation'] });
+      queryClient.invalidateQueries({ queryKey: ['getTasks'] });
     },
   });
 };

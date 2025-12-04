@@ -22,7 +22,9 @@ export default function AIReport() {
         <p className={styles.description}>{task?.[0]?.description}</p>
         <div className={styles.buttonContainer}>
           <Button onClick={() => acceptRecommendation()}>Accept</Button>
-          <Button variant="secondary">Skip</Button>
+          <Button variant="secondary" onClick={() => postRecommendation()}>
+            Skip
+          </Button>
         </div>
       </section>
       <Button
