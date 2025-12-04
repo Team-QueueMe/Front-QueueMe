@@ -1,18 +1,21 @@
 import TodoItem from './components/TodoItem';
 import AIReport from './components/AIReport';
 import styles from './MainScreen.module.css';
-import { useGetTasks } from './hooks/queries';
+import { useGetTasks, useProgress } from './hooks/queries';
 import { CategoryMap, PriorityMap } from './types';
 
 export default function MainScreen() {
   const { data: tasks } = useGetTasks();
+  const { data: progress } = useProgress();
 
   return (
     <div className={styles.wrapper}>
       <AIReport />
       <div className={styles.progressWrapper}>
         <h2 className={styles.progressTitle}>Overall Progress</h2>
-        <p className={styles.progressPercentage}>45%</p>
+        <p className={styles.progressPercentage}>
+          {progress?.progress_percentage ?? 0}%
+        </p>
       </div>
       <h1 className={styles.todoTitle}>Today Task</h1>
       <ul className={styles.todoList}>

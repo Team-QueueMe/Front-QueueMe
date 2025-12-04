@@ -1,7 +1,8 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { Status } from '../types';
-import { getTasks, updateTaskStatus } from '../../../apis/main';
+import { getTasks, patchProgress } from '../../../apis/main';
+import type { PatchProgressResponse } from '../../../apis/main';
 
 export const useGetTasks = () => {
   return useQuery({
@@ -10,9 +11,25 @@ export const useGetTasks = () => {
   });
 };
 
-export const useUpdateTaskStatus = () => {
+export const usePatchProgress = () => {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({ task_id, status }: { task_id: number; status: Status }) =>
-      updateTaskStatus(task_id, status),
+      patchProgress(task_id, status),
+    onSuccess: (data) => {
+      queryClient.setQueryData(['getTasks'], data.tasks);
+      queryClient.setQueryData(['progress'], data);
+    },
+  });
+};
+
+export const useProgress = () => {
+  const queryClient = useQueryClient();
+  return useQuery({
+    queryKey: ['progress'],
+    queryFn: () =>
+      (queryClient.getQueryData(['progress']) as
+        | PatchProgressResponse
+        | undefined) ?? undefined,
   });
 };

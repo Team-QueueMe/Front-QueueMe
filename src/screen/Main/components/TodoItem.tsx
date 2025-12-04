@@ -9,7 +9,7 @@ import Tag from '../../../components/Tag/Tag';
 import { colors } from '../../../styles/colors';
 import styles from './TodoItem.module.css';
 import type { Category, Priority } from '../types';
-import { useUpdateTaskStatus } from '../hooks/queries';
+import { usePatchProgress } from '../hooks/queries';
 
 interface TodoItemProps {
   id: number;
@@ -42,12 +42,12 @@ export default function TodoItem({
   category,
 }: TodoItemProps) {
   const [status, setStatus] = useState<Status>('none');
-  const updateTaskStatus = useUpdateTaskStatus();
+  const patchProgress = usePatchProgress();
 
   const handleToggleCompleted = () => {
     setStatus((prev) => {
       const next = prev === 'completed' ? 'none' : 'completed';
-      updateTaskStatus.mutate({
+      patchProgress.mutate({
         task_id: id,
         status: next === 'completed' ? 'complete' : 'pending',
       });
@@ -58,7 +58,7 @@ export default function TodoItem({
   const handleTogglePending = () => {
     setStatus((prev) => {
       const next = prev === 'pending' ? 'none' : 'pending';
-      updateTaskStatus.mutate({
+      patchProgress.mutate({
         task_id: id,
         status: 'pending',
       });

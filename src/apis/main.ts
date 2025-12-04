@@ -5,7 +5,7 @@ import type {
   Category as ApiCategory,
 } from '../types';
 
-interface TaskResponse {
+interface GetTaskResponse {
   id: number;
   name: string;
   description: string;
@@ -17,7 +17,13 @@ interface TaskResponse {
   updated_at: string; // ISO string
 }
 
-export const getTasks = async (): Promise<TaskResponse[]> => {
+export interface PatchProgressResponse {
+  date: string; // YYYY-MM-DD
+  progress_percentage: number;
+  tasks: GetTaskResponse[];
+}
+
+export const getTasks = async (): Promise<GetTaskResponse[]> => {
   const response = await authAxios.get('/api/tasks', {
     params: {
       skip: 0,
@@ -30,10 +36,10 @@ export const getTasks = async (): Promise<TaskResponse[]> => {
   return response.data;
 };
 
-export const updateTaskStatus = async (
+export const patchProgress = async (
   task_id: number,
   status: Status,
-): Promise<TaskResponse> => {
+): Promise<PatchProgressResponse> => {
   const response = await authAxios.patch(`/api/tasks/${task_id}/progress`, {
     status,
   });
