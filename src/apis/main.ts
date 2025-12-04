@@ -45,3 +45,8 @@ export const patchProgress = async (
   });
   return response.data;
 };
+
+export const getSummary = async () => {
+  const response = await authAxios.get('/api/daily/summary');
+  return response.data;
+};
