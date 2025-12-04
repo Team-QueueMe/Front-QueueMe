@@ -1,9 +1,12 @@
 import TodoItem from './components/TodoItem';
 import AIReport from './components/AIReport';
 import styles from './MainScreen.module.css';
-import { DUMMY_TODOS } from '../../constants/dummy';
+import { useGetTasks } from './hooks/queries';
+import { CategoryMap, PriorityMap } from './types';
 
 export default function MainScreen() {
+  const { data: tasks } = useGetTasks();
+
   return (
     <div className={styles.wrapper}>
       <AIReport />
@@ -13,13 +16,14 @@ export default function MainScreen() {
       </div>
       <h1 className={styles.todoTitle}>Today Task</h1>
       <ul className={styles.todoList}>
-        {DUMMY_TODOS.map((todo) => (
+        {tasks?.map((todo) => (
           <TodoItem
             key={todo.id}
-            todoTitle={todo.todoTitle}
-            dueDate={todo.dueDate}
-            priority={todo.priority}
-            category={todo.category}
+            id={todo.id}
+            name={todo.name}
+            due_date={todo.due_date}
+            priority={PriorityMap[todo.priority]}
+            category={CategoryMap[todo.category]}
           />
         ))}
       </ul>
