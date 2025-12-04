@@ -6,6 +6,7 @@ import {
   getSummary,
   getTasks,
   patchProgress,
+  postRecommendation,
 } from '../../../apis/main';
 
 export const useGetTasks = () => {
@@ -17,6 +18,7 @@ export const useGetTasks = () => {
 
 export const usePatchProgress = () => {
   const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: ({ task_id, status }: { task_id: number; status: Status }) =>
       patchProgress(task_id, status),
@@ -37,5 +39,16 @@ export const useGetRecommendation = () => {
   return useQuery({
     queryKey: ['recommendation'],
     queryFn: getRecommendation,
+  });
+};
+
+export const usePostRecommendation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: postRecommendation,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['recommendation'] });
+    },
   });
 };

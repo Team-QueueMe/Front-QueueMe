@@ -1,9 +1,11 @@
 import styles from './AIReport.module.css';
 import Button from '../../../components/Button/Button';
-import { useGetRecommendation } from '../hooks/queries';
+import { useGetRecommendation, usePostRecommendation } from '../hooks/queries';
 
 export default function AIReport() {
   const { data: recommendation } = useGetRecommendation();
+  const { mutate: postRecommendation } = usePostRecommendation();
+
   const task = recommendation?.recommended_tasks;
 
   return (
@@ -18,7 +20,10 @@ export default function AIReport() {
           <Button variant="secondary">Skip</Button>
         </div>
       </section>
-      <Button style={{ height: '35px', fontSize: '14px' }}>
+      <Button
+        style={{ height: '35px', fontSize: '14px' }}
+        onClick={() => postRecommendation()}
+      >
         Generate AI Todo
       </Button>
     </div>

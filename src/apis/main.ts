@@ -29,6 +29,12 @@ export interface GetRecommendationResponse {
   recommended_tasks: GetTaskResponse[];
 }
 
+export interface PostRecommendationResponse {
+  date: string;
+  message: string;
+  recommended_tasks: GetTaskResponse[];
+}
+
 // 오늘 task 조회
 export const getTasks = async (): Promise<GetTaskResponse[]> => {
   const response = await authAxios.get('/api/tasks', {
@@ -62,5 +68,11 @@ export const getSummary = async () => {
 export const getRecommendation =
   async (): Promise<GetRecommendationResponse> => {
     const response = await authAxios.get('/api/schedule/recommendation');
+    return response.data;
+  };
+
+export const postRecommendation =
+  async (): Promise<PostRecommendationResponse> => {
+    const response = await authAxios.post('/api/schedule/recommendation');
     return response.data;
   };
