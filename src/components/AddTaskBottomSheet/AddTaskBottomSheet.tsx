@@ -78,7 +78,7 @@ export default function AddTaskBottomSheet({
                 options={[
                   { label: 'Urgent', value: 'urgent' },
                   { label: 'High', value: 'high' },
-                  { label: 'Medium', value: 'medium' },
+                  { label: 'Medium', value: 'normal' },
                   { label: 'Low', value: 'low' },
                 ]}
                 value={fields.priority}

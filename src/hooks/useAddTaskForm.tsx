@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 
-type Priority = 'urgent' | 'high' | 'medium' | 'low';
+type Priority = 'urgent' | 'high' | 'normal' | 'low';
 type Category = 'work' | 'study' | 'event' | 'etc';
 
 interface Fields {

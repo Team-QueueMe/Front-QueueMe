@@ -5,7 +5,7 @@ export type Status = 'pending' | 'complete';
 export enum PriorityMap {
   urgent = 'High',
   high = 'High',
-  medium = 'Medium',
+  normal = 'Medium',
   low = 'Low',
 }
 
