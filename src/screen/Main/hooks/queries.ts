@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { Status } from '../types';
 import {
+  acceptRecommendation,
   getRecommendation,
   getSummary,
   getTasks,
@@ -47,6 +48,17 @@ export const usePostRecommendation = () => {
 
   return useMutation({
     mutationFn: postRecommendation,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['recommendation'] });
+    },
+  });
+};
+
+export const useAcceptRecommendation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: acceptRecommendation,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['recommendation'] });
     },

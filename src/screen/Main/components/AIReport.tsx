@@ -1,10 +1,15 @@
 import styles from './AIReport.module.css';
 import Button from '../../../components/Button/Button';
-import { useGetRecommendation, usePostRecommendation } from '../hooks/queries';
+import {
+  useAcceptRecommendation,
+  useGetRecommendation,
+  usePostRecommendation,
+} from '../hooks/queries';
 
 export default function AIReport() {
   const { data: recommendation } = useGetRecommendation();
   const { mutate: postRecommendation } = usePostRecommendation();
+  const { mutate: acceptRecommendation } = useAcceptRecommendation();
 
   const task = recommendation?.recommended_tasks;
 
@@ -16,7 +21,7 @@ export default function AIReport() {
         </h1>
         <p className={styles.description}>{task?.[0]?.description}</p>
         <div className={styles.buttonContainer}>
-          <Button>Accept</Button>
+          <Button onClick={() => acceptRecommendation()}>Accept</Button>
           <Button variant="secondary">Skip</Button>
         </div>
       </section>
