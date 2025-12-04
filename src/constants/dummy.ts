@@ -1,55 +1,5 @@
 import { IcCalendar, IcProposal, IcUser } from '../asset/icon';
-import type { Category, Status } from '../screen/Main/types';
-
-export type Priority = 'High' | 'Medium' | 'Low';
-
-export interface TodoItemData {
-  id: string;
-  name: string;
-  description: string;
-  due_date: string;
-  priority: Priority;
-  category: Category;
-  status: Status;
-  created_at: string;
-  updated_at: string;
-}
-
-export const DUMMY_TODOS: TodoItemData[] = [
-  {
-    id: '1',
-    name: '클라우드 시스템 과제하기',
-    description: '클라우드 시스템 과제를 하기',
-    due_date: '2025-12-04',
-    priority: 'High',
-    category: 'Study',
-    status: 'pending',
-    created_at: '2025-12-04T00:00:00',
-    updated_at: '2025-12-04T00:00:00',
-  },
-  {
-    id: '2',
-    name: '팀 미팅 준비하기',
-    description: '팀 미팅 준비를 하기',
-    due_date: '2025-12-05',
-    priority: 'Medium',
-    category: 'Work',
-    status: 'pending',
-    created_at: '2025-12-05T00:00:00',
-    updated_at: '2025-12-05T00:00:00',
-  },
-  {
-    id: '3',
-    name: '클라우드 시스템 과제하기',
-    description: '클라우드 시스템 과제를 하기',
-    due_date: '2025-12-06',
-    priority: 'Low',
-    category: 'ETC',
-    status: 'pending',
-    created_at: '2025-12-06T00:00:00',
-    updated_at: '2025-12-06T00:00:00',
-  },
-];
+import type { Category } from '../screen/Main/types';
 
 export type TodoInfo = {
   id: string;
