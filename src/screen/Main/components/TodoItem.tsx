@@ -9,10 +9,12 @@ import Tag from '../../../components/Tag/Tag';
 import { colors } from '../../../styles/colors';
 import styles from './TodoItem.module.css';
 import type { Category, Priority } from '../types';
+import { useUpdateTaskStatus } from '../hooks/queries';
 
 interface TodoItemProps {
-  todoTitle: string;
-  dueDate: string;
+  id: number;
+  name: string;
+  due_date: string;
   priority: Priority;
   category: Category;
 }
@@ -33,19 +35,35 @@ const CATEGORY_COLOR: Record<Category, string> = {
 type Status = 'none' | 'completed' | 'pending';
 
 export default function TodoItem({
-  todoTitle,
-  dueDate,
+  id,
+  name,
+  due_date,
   priority,
   category,
 }: TodoItemProps) {
   const [status, setStatus] = useState<Status>('none');
+  const updateTaskStatus = useUpdateTaskStatus();
 
   const handleToggleCompleted = () => {
-    setStatus((prev) => (prev === 'completed' ? 'none' : 'completed'));
+    setStatus((prev) => {
+      const next = prev === 'completed' ? 'none' : 'completed';
+      updateTaskStatus.mutate({
+        task_id: id,
+        status: next === 'completed' ? 'complete' : 'pending',
+      });
+      return next;
+    });
   };
 
   const handleTogglePending = () => {
-    setStatus((prev) => (prev === 'pending' ? 'none' : 'pending'));
+    setStatus((prev) => {
+      const next = prev === 'pending' ? 'none' : 'pending';
+      updateTaskStatus.mutate({
+        task_id: id,
+        status: 'pending',
+      });
+      return next;
+    });
   };
 
   return (
@@ -74,10 +92,10 @@ export default function TodoItem({
           )}
         </div>
         <div className={styles.infoLayout}>
-          <p className={styles.todoTitle}>{todoTitle}</p>
+          <p className={styles.todoTitle}>{name}</p>
           <div className={styles.infoContainer}>
             <Tag color={PRIORITY_COLOR[priority]}>{priority}</Tag>
-            <p className={styles.dueDate}>{dueDate}</p>
+            <p className={styles.dueDate}>{due_date}</p>
           </div>
         </div>
       </div>
