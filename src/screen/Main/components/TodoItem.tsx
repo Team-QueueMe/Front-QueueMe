@@ -17,6 +17,7 @@ interface TodoItemProps {
   due_date: string;
   priority: Priority;
   category: Category;
+  status: Status;
 }
 
 const PRIORITY_COLOR: Record<Priority, string> = {
@@ -32,7 +33,7 @@ const CATEGORY_COLOR: Record<Category, string> = {
   ETC: colors['red'],
 };
 
-type Status = 'none' | 'completed' | 'pending';
+type Status = 'none' | 'complete' | 'pending';
 
 export default function TodoItem({
   id,
@@ -40,16 +41,17 @@ export default function TodoItem({
   due_date,
   priority,
   category,
+  status,
 }: TodoItemProps) {
-  const [status, setStatus] = useState<Status>('none');
+  const [, setStatus] = useState<Status>(status);
   const patchProgress = usePatchProgress();
 
   const handleToggleCompleted = () => {
     setStatus((prev) => {
-      const next = prev === 'completed' ? 'none' : 'completed';
+      const next = prev === 'complete' ? 'none' : 'complete';
       patchProgress.mutate({
         task_id: id,
-        status: next === 'completed' ? 'complete' : 'pending',
+        status: next === 'complete' ? 'pending' : 'complete',
       });
       return next;
     });
@@ -74,7 +76,7 @@ export default function TodoItem({
           style={{ backgroundColor: CATEGORY_COLOR[category] }}
         ></div>
         <div className={styles.iconContainer}>
-          {status === 'completed' ? (
+          {status === 'complete' ? (
             <IcFilledCircle
               className={styles.filledIcon}
               onClick={handleToggleCompleted}

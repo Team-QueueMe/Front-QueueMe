@@ -27,6 +27,7 @@ export default function MainScreen() {
             due_date={todo.due_date}
             priority={PriorityMap[todo.priority]}
             category={CategoryMap[todo.category]}
+            status={todo.status}
           />
         ))}
       </ul>
