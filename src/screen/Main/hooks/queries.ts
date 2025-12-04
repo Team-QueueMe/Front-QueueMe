@@ -1,11 +1,11 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 
 import type { Status } from '../types';
-import { getTasks, updateTaskStatus } from '../apis/main';
+import { getTasks, updateTaskStatus } from '../../../apis/main';
 
 export const useGetTasks = () => {
   return useQuery({
-    queryKey: ['tasks'],
+    queryKey: ['getTasks'],
     queryFn: getTasks,
   });
 };

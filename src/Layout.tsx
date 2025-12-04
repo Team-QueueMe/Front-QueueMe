@@ -15,11 +15,6 @@ export default function Layout() {
   const isMainPage = pathname === '/';
   const isCalendarPage = pathname === '/calendar';
 
-  const handleAddTask = () => {
-    // TODO: 할 일 등록 API 호출
-    setIsAddTaskBottomSheetOpen(false);
-  };
-
   return (
     <>
       {isMainPage && <Header />}
@@ -30,7 +25,6 @@ export default function Layout() {
       )}
       {isAddTaskBottomSheetOpen && (
         <AddTaskBottomSheet
-          onSubmit={handleAddTask}
           onClose={() => setIsAddTaskBottomSheetOpen(false)}
         />
       )}

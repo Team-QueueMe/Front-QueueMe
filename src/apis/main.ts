@@ -17,14 +17,6 @@ interface TaskResponse {
   updated_at: string; // ISO string
 }
 
-interface TaskRequest {
-  name: string;
-  description: string;
-  priority: ApiPriority;
-  category: ApiCategory;
-  due_date: string;
-}
-
 export const getTasks = async (): Promise<TaskResponse[]> => {
   const response = await authAxios.get('/api/tasks', {
     params: {
@@ -35,11 +27,6 @@ export const getTasks = async (): Promise<TaskResponse[]> => {
       'Content-Type': 'application/json',
     },
   });
-  return response.data;
-};
-
-export const addTask = async (task: TaskRequest): Promise<TaskResponse> => {
-  const response = await authAxios.post('/api/tasks', task);
   return response.data;
 };
 
