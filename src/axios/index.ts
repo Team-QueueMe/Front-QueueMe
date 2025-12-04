@@ -15,6 +15,7 @@ const authAxios = axios.create({
     'Content-Type': 'application/json',
   },
 });
+
 //route에 따라 적절한 baseURL 제공하기
 authAxios.interceptors.request.use((config) => {
   const url = config.url ?? '';
@@ -25,10 +26,12 @@ authAxios.interceptors.request.use((config) => {
     : 'http://localhost:8000';
   return config;
 });
+
 //accessToken 넣어주기
 authAxios.interceptors.request.use(
   (config) => {
-    const accessToken = localStorage.getItem('accessToken');
+    const accessToken =
+      localStorage.getItem('accessToken') || import.meta.env.VITE_MASTER_TOKEN;
     if (accessToken) {
       config.headers.Authorization = `Bearer ${accessToken}`;
     }
