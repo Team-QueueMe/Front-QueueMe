@@ -1,8 +1,8 @@
-import type { TodoInfo } from '../../../constants/dummy';
+import type { GetTaskResponse } from '../../../apis/main';
 import styles from './CalendarBody.module.css';
 
 interface TodoProps {
-  todo: TodoInfo;
+  todo: GetTaskResponse;
   top: number;
   height: number;
   Icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
@@ -13,15 +13,15 @@ export default function Todo({ todo, top, height, Icon }: TodoProps) {
     <article
       key={todo.id}
       className={`${styles.todoCard} ${
-        todo.outlined ? styles.todoOutlined : ''
+        todo.status === 'pending' ? styles.todoOutlined : ''
       }`}
       style={{ top, height }}
     >
       <Icon className={styles.icon} />
       <div>
-        <p className={styles.title}>{todo.title}</p>
+        <p className={styles.title}>{todo.name}</p>
         <span className={styles.description}>
-          {todo.note ?? `${todo.start} - ${todo.end}`}
+          {todo.description ?? `${todo.created_at} - ${todo.updated_at}`}
         </span>
       </div>
     </article>

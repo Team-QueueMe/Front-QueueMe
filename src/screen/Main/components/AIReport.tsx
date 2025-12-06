@@ -3,12 +3,11 @@ import Button from '../../../components/Button/Button';
 import {
   useAcceptRecommendation,
   useGetRecommendation,
-  usePostRecommendation,
 } from '../hooks/queries';
 
 export default function AIReport() {
-  const { data: recommendation } = useGetRecommendation();
-  const { mutate: postRecommendation } = usePostRecommendation();
+  const { data: recommendation, refetch: refetchGetRecommendation } =
+    useGetRecommendation();
   const { mutate: acceptRecommendation } = useAcceptRecommendation();
 
   const task = recommendation?.recommended_tasks;
@@ -22,14 +21,17 @@ export default function AIReport() {
         <p className={styles.description}>{task?.[0]?.description}</p>
         <div className={styles.buttonContainer}>
           <Button onClick={() => acceptRecommendation()}>Accept</Button>
-          <Button variant="secondary" onClick={() => postRecommendation()}>
+          <Button
+            variant="secondary"
+            onClick={() => refetchGetRecommendation()}
+          >
             Skip
           </Button>
         </div>
       </section>
       <Button
         style={{ height: '35px', fontSize: '14px' }}
-        onClick={() => postRecommendation()}
+        onClick={() => refetchGetRecommendation()}
       >
         Generate AI Todo
       </Button>

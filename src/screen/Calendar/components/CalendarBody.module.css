@@ -41,6 +41,7 @@
   border-radius: 12px;
   background-color: var(--gray-800);
   color: var(--white);
+  box-sizing: border-box;
 }
 
 .todoOutlined {

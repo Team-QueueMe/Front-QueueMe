@@ -2,6 +2,7 @@ import CalendarHeader from './components/CalendarHeader';
 import styles from './CalendarScreen.module.css';
 import CalendarBody from './components/CalendarBody';
 import { useState } from 'react';
+import { formatYMD } from './utils/calendar';
 
 export default function CalendarScreen() {
   const date = new Date();
@@ -30,7 +31,7 @@ export default function CalendarScreen() {
         onPrevDay={handlePrevDay}
         onNextDay={handleNextDay}
       />
-      <CalendarBody />
+      <CalendarBody date={formatYMD(currentDate)} />
     </div>
   );
 }
