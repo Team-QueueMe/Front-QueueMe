@@ -4,15 +4,16 @@ WORKDIR /app
 
 # Copy package files first (better caching)
 COPY package*.json ./
+COPY package-lock.json ./
 
 # Install dependencies
-RUN npm install
+RUN yarn install
 
 # Copy rest of the source code
 COPY . .
 
 # Build Vite project
-RUN npm run build
+RUN yarn build
 # Output will be /app/dist
 
 # -----2. Run stage (Nginx)-----
