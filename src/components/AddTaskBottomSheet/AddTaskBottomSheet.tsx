@@ -8,14 +8,14 @@ import TextArea from '../TextArea/TextArea';
 import { formatDate } from '../../utils/format';
 import useAddTaskForm from '../../hooks/useAddTaskForm';
 import type { Category, Priority } from '../../types';
+import { useAddTask } from '../../hooks/queries';
+import { useQueryClient } from '@tanstack/react-query';
 
 interface AddTaskBottomSheetProps {
-  onSubmit: () => void;
   onClose?: () => void;
 }
 
 export default function AddTaskBottomSheet({
-  onSubmit,
   onClose,
 }: AddTaskBottomSheetProps) {
   const {
@@ -27,10 +27,26 @@ export default function AddTaskBottomSheet({
     handleDueDateChange,
   } = useAddTaskForm();
 
+  const { mutate: addTaskMutation } = useAddTask();
+  const queryClient = useQueryClient();
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    onSubmit();
-    onClose?.();
+    addTaskMutation(
+      {
+        name: fields.taskName,
+        description: fields.description,
+        priority: fields.priority,
+        category: fields.category,
+        due_date: fields.dueDate,
+      },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ['getTasks'] });
+          onClose?.();
+        },
+      },
+    );
   };
 
   return (
@@ -78,7 +94,7 @@ export default function AddTaskBottomSheet({
                 options={[
                   { label: 'Urgent', value: 'urgent' },
                   { label: 'High', value: 'high' },
-                  { label: 'Medium', value: 'medium' },
+                  { label: 'Medium', value: 'normal' },
                   { label: 'Low', value: 'low' },
                 ]}
                 value={fields.priority}

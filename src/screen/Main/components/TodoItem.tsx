@@ -4,17 +4,20 @@ import {
   IcFilledTriangle,
   IcTriangle,
 } from '../../../asset/icon';
-import { useState } from 'react';
+import { useCallback } from 'react';
 import Tag from '../../../components/Tag/Tag';
 import { colors } from '../../../styles/colors';
 import styles from './TodoItem.module.css';
-import type { Category, Priority } from '../types';
+import type { Category, Priority, Status } from '../types';
+import { usePatchProgress } from '../hooks/queries';
 
 interface TodoItemProps {
-  todoTitle: string;
-  dueDate: string;
+  id: number;
+  name: string;
+  due_date: string;
   priority: Priority;
   category: Category;
+  status: Status;
 }
 
 const PRIORITY_COLOR: Record<Priority, string> = {
@@ -30,23 +33,25 @@ const CATEGORY_COLOR: Record<Category, string> = {
   ETC: colors['red'],
 };
 
-type Status = 'none' | 'completed' | 'pending';
-
 export default function TodoItem({
-  todoTitle,
-  dueDate,
+  id,
+  name,
+  due_date,
   priority,
   category,
+  status,
 }: TodoItemProps) {
-  const [status, setStatus] = useState<Status>('none');
+  const patchProgress = usePatchProgress();
 
-  const handleToggleCompleted = () => {
-    setStatus((prev) => (prev === 'completed' ? 'none' : 'completed'));
-  };
+  const handleToggleCompleted = useCallback(() => {
+    const next: Status = status === 'complete' ? 'pending' : 'complete';
+    patchProgress.mutate({ task_id: id, status: next });
+  }, [id, status, patchProgress]);
 
-  const handleTogglePending = () => {
-    setStatus((prev) => (prev === 'pending' ? 'none' : 'pending'));
-  };
+  const handleTogglePending = useCallback(() => {
+    const next: Status = status === 'pending' ? 'complete' : 'pending';
+    patchProgress.mutate({ task_id: id, status: next });
+  }, [id, status, patchProgress]);
 
   return (
     <li>
@@ -56,7 +61,7 @@ export default function TodoItem({
           style={{ backgroundColor: CATEGORY_COLOR[category] }}
         ></div>
         <div className={styles.iconContainer}>
-          {status === 'completed' ? (
+          {status === 'complete' ? (
             <IcFilledCircle
               className={styles.filledIcon}
               onClick={handleToggleCompleted}
@@ -74,10 +79,10 @@ export default function TodoItem({
           )}
         </div>
         <div className={styles.infoLayout}>
-          <p className={styles.todoTitle}>{todoTitle}</p>
+          <p className={styles.todoTitle}>{name}</p>
           <div className={styles.infoContainer}>
             <Tag color={PRIORITY_COLOR[priority]}>{priority}</Tag>
-            <p className={styles.dueDate}>{dueDate}</p>
+            <p className={styles.dueDate}>{due_date}</p>
           </div>
         </div>
       </div>
