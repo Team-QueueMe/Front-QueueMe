@@ -4,11 +4,11 @@ import {
   IcFilledTriangle,
   IcTriangle,
 } from '../../../asset/icon';
-import { useState } from 'react';
+import { useCallback } from 'react';
 import Tag from '../../../components/Tag/Tag';
 import { colors } from '../../../styles/colors';
 import styles from './TodoItem.module.css';
-import type { Category, Priority } from '../types';
+import type { Category, Priority, Status } from '../types';
 import { usePatchProgress } from '../hooks/queries';
 
 interface TodoItemProps {
@@ -33,8 +33,6 @@ const CATEGORY_COLOR: Record<Category, string> = {
   ETC: colors['red'],
 };
 
-type Status = 'none' | 'complete' | 'pending';
-
 export default function TodoItem({
   id,
   name,
@@ -43,30 +41,17 @@ export default function TodoItem({
   category,
   status,
 }: TodoItemProps) {
-  const [, setStatus] = useState<Status>(status);
   const patchProgress = usePatchProgress();
 
-  const handleToggleCompleted = () => {
-    setStatus((prev) => {
-      const next = prev === 'complete' ? 'none' : 'complete';
-      patchProgress.mutate({
-        task_id: id,
-        status: next === 'complete' ? 'pending' : 'complete',
-      });
-      return next;
-    });
-  };
+  const handleToggleCompleted = useCallback(() => {
+    const next: Status = status === 'complete' ? 'pending' : 'complete';
+    patchProgress.mutate({ task_id: id, status: next });
+  }, [id, status, patchProgress]);
 
-  const handleTogglePending = () => {
-    setStatus((prev) => {
-      const next = prev === 'pending' ? 'none' : 'pending';
-      patchProgress.mutate({
-        task_id: id,
-        status: 'pending',
-      });
-      return next;
-    });
-  };
+  const handleTogglePending = useCallback(() => {
+    const next: Status = status === 'pending' ? 'complete' : 'pending';
+    patchProgress.mutate({ task_id: id, status: next });
+  }, [id, status, patchProgress]);
 
   return (
     <li>

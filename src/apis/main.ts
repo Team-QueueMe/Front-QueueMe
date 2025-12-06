@@ -5,7 +5,7 @@ import type {
   Category as ApiCategory,
 } from '../types';
 
-interface GetTaskResponse {
+export interface GetTaskResponse {
   id: number;
   name: string;
   description: string;

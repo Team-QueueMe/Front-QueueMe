@@ -23,7 +23,26 @@ export const usePatchProgress = () => {
   return useMutation({
     mutationFn: ({ task_id, status }: { task_id: number; status: Status }) =>
       patchProgress(task_id, status),
-    onSuccess: () => {
+    // 낙관적 업데이트: getTasks 캐시에 즉시 반영
+    onMutate: async ({ task_id, status }) => {
+      await queryClient.cancelQueries({ queryKey: ['getTasks'] });
+      const previousTasks =
+        (queryClient.getQueryData(['getTasks']) as Array<
+          { id: number; status: Status } & Record<string, unknown>
+        >) ?? [];
+      const nextTasks = previousTasks.map((t) =>
+        t.id === task_id ? { ...t, status } : t,
+      );
+      queryClient.setQueryData(['getTasks'], nextTasks);
+      return { previousTasks };
+    },
+    onError: (_err, _vars, context) => {
+      if (context?.previousTasks) {
+        queryClient.setQueryData(['getTasks'], context.previousTasks);
+      }
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['getTasks'] });
       queryClient.invalidateQueries({ queryKey: ['summary'] });
     },
   });
