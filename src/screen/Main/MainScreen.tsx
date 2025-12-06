@@ -5,7 +5,7 @@ import { useGetSummary, useGetTasks } from './hooks/queries';
 import { CategoryMap, PriorityMap } from './types';
 
 export default function MainScreen() {
-  const { data: tasks } = useGetTasks();
+  const { data: tasks, isLoading: isLoadingTasks } = useGetTasks();
   const { data: summary } = useGetSummary();
 
   return (
@@ -19,17 +19,21 @@ export default function MainScreen() {
       </div>
       <h1 className={styles.todoTitle}>Today Task</h1>
       <ul className={styles.todoList}>
-        {tasks?.map((todo) => (
-          <TodoItem
-            key={todo.id}
-            id={todo.id}
-            name={todo.name}
-            due_date={todo.due_date}
-            priority={PriorityMap[todo.priority]}
-            category={CategoryMap[todo.category]}
-            status={todo.status}
-          />
-        ))}
+        {isLoadingTasks ? (
+          <div className={styles.loading}>Loading...</div>
+        ) : (
+          tasks?.map((todo) => (
+            <TodoItem
+              key={todo.id}
+              id={todo.id}
+              name={todo.name}
+              due_date={todo.due_date}
+              priority={PriorityMap[todo.priority]}
+              category={CategoryMap[todo.category]}
+              status={todo.status}
+            />
+          ))
+        )}
       </ul>
     </div>
   );
