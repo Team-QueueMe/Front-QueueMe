@@ -61,10 +61,10 @@ export const useGetRecommendation = () => {
   return useQuery({
     queryKey: ['recommendation'],
     queryFn: getRecommendation,
-    staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
     retry: 1,
+    enabled: false,
   });
 };
 

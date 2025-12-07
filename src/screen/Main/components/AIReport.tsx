@@ -15,19 +15,27 @@ export default function AIReport() {
   return (
     <div className={styles.wrapper}>
       <section className={styles.sectionWrapper}>
-        <h1 className={styles.title}>
-          {task?.[0]?.name} · {recommendation?.date} – {task?.[0]?.due_date}
-        </h1>
-        <p className={styles.description}>{task?.[0]?.description}</p>
-        <div className={styles.buttonContainer}>
-          <Button onClick={() => acceptRecommendation()}>Accept</Button>
-          <Button
-            variant="secondary"
-            onClick={() => refetchGetRecommendation()}
-          >
-            Skip
-          </Button>
-        </div>
+        {task?.length === 0 ? (
+          <div className={styles.title}>
+            하단 버튼을 눌러 추천 투두를 생성해주세요.
+          </div>
+        ) : (
+          <>
+            <h1 className={styles.title}>
+              {task?.[0]?.name} · {recommendation?.date} – {task?.[0]?.due_date}
+            </h1>
+            <p className={styles.description}>{task?.[0]?.description}</p>
+            <div className={styles.buttonContainer}>
+              <Button onClick={() => acceptRecommendation()}>Accept</Button>
+              <Button
+                variant="secondary"
+                onClick={() => refetchGetRecommendation()}
+              >
+                Skip
+              </Button>
+            </div>
+          </>
+        )}
       </section>
       <Button
         style={{ height: '35px', fontSize: '14px' }}
