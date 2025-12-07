@@ -23,7 +23,7 @@ authAxios.interceptors.request.use((config) => {
 
   config.baseURL = shouldUse8001
     ? 'http://localhost:8001'
-    : 'http://localhost:8000';
+    : import.meta.env.VITE_BASE_URL;
   return config;
 });
 
