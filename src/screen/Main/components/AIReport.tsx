@@ -6,8 +6,12 @@ import {
 } from '../hooks/queries';
 
 export default function AIReport() {
-  const { data: recommendation, refetch: refetchGetRecommendation } =
-    useGetRecommendation();
+  const {
+    data: recommendation,
+    refetch: refetchGetRecommendation,
+    isFetching,
+    isLoading,
+  } = useGetRecommendation();
   const { mutate: acceptRecommendation } = useAcceptRecommendation();
 
   const task = recommendation?.recommended_tasks;
@@ -15,7 +19,7 @@ export default function AIReport() {
   return (
     <div className={styles.wrapper}>
       <section className={styles.sectionWrapper}>
-        {task?.length === 0 ? (
+        {!recommendation || task?.length === 0 ? (
           <div className={styles.title}>
             하단 버튼을 눌러 추천 투두를 생성해주세요.
           </div>
@@ -30,6 +34,7 @@ export default function AIReport() {
               <Button
                 variant="secondary"
                 onClick={() => refetchGetRecommendation()}
+                disabled={isFetching}
               >
                 Skip
               </Button>
@@ -40,6 +45,7 @@ export default function AIReport() {
       <Button
         style={{ height: '35px', fontSize: '14px' }}
         onClick={() => refetchGetRecommendation()}
+        disabled={isFetching || isLoading}
       >
         Generate AI Todo
       </Button>
