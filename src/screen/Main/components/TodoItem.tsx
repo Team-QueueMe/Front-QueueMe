@@ -27,7 +27,7 @@ const PRIORITY_COLOR: Record<Priority, string> = {
 };
 
 const CATEGORY_COLOR: Record<Category, string> = {
-  Work: colors['primary-100'],
+  Meeting: colors['primary-100'],
   Study: colors['green'],
   Event: colors['yellow'],
   ETC: colors['red'],

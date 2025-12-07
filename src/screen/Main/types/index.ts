@@ -1,5 +1,5 @@
 export type Priority = 'High' | 'Medium' | 'Low';
-export type Category = 'Work' | 'Study' | 'Event' | 'ETC';
+export type Category = 'Meeting' | 'Study' | 'Event' | 'ETC';
 export type Status = 'pending' | 'complete';
 
 export enum PriorityMap {
@@ -10,7 +10,7 @@ export enum PriorityMap {
 }
 
 export enum CategoryMap {
-  work = 'Work',
+  meeting = 'Meeting',
   study = 'Study',
   event = 'Event',
   etc = 'ETC',

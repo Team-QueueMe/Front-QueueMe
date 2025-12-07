@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 
 type Priority = 'urgent' | 'high' | 'normal' | 'low';
-type Category = 'work' | 'study' | 'event' | 'etc';
+type Category = 'meeting' | 'study' | 'event' | 'etc';
 
 interface Fields {
   taskName: string;
@@ -16,7 +16,7 @@ export default function useAddTaskForm() {
     taskName: '',
     description: '',
     priority: 'urgent',
-    category: 'work',
+    category: 'meeting',
     dueDate: '',
   });
 

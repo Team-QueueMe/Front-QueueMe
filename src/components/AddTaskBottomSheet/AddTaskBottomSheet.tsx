@@ -110,7 +110,7 @@ export default function AddTaskBottomSheet({
               </label>
               <RadioGroup
                 options={[
-                  { label: 'Work', value: 'work' },
+                  { label: 'Meeting', value: 'meeting' },
                   { label: 'Study', value: 'study' },
                   { label: 'Event', value: 'event' },
                   { label: 'ETC', value: 'etc' },
