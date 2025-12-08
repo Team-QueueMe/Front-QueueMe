@@ -83,11 +83,7 @@ export default function CommunityScreen() {
               type="submit"
               aria-label="전송"
               disabled={isPending || !input.trim()}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                cursor: 'pointer',
-              }}
+              className={styles.enterButton}
             >
               <IcEnter className={styles.enterIcon} />
             </button>

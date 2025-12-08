@@ -19,6 +19,8 @@
   padding-bottom: var(--default-bar-height);
 }
 .input {
+  display: flex;
+  align-items: center;
   width: calc(var(--default-width)-60px);
   left: calc((100vw - var(--default-width)) / 2 + 30px);
   right: calc((100vw - var(--default-width)) / 2 + 30px);
@@ -33,7 +35,14 @@
   height: 24px;
 }
 
-button:disabled .enterIcon {
+.enterButton {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding-top: 5px;
+}
+
+.enterButton:disabled .enterIcon {
   opacity: 0.5;
   cursor: not-allowed;
 }
