@@ -46,6 +46,7 @@ export default function AIReport() {
         style={{ height: '35px', fontSize: '14px' }}
         onClick={() => refetchGetRecommendation()}
         disabled={isFetching || isLoading}
+        className={isFetching || isLoading ? styles.loading : undefined}
       >
         Generate AI Todo
       </Button>
