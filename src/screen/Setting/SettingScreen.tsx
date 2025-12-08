@@ -15,7 +15,7 @@ export default function SettingScreen() {
   });
   return (
     <div className={styles.settingContainer}>
-      <p className={styles.title}>Settings</p>
+      <h1 className={styles.title}>Settings</h1>
       <div className={styles.settingBarContainer}>
         <ProfileCard name={data?.name} email={data?.email} />
         <div
