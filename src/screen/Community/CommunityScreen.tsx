@@ -1,10 +1,11 @@
-import React, { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
 
-import { getCommunity, postCommunity } from '../../apis';
+import { getCommunity } from '../../apis';
 import ProgressCard from './components/ProgressCard';
 import Input from '../../components/Input/Input';
 import styles from './CommunityScreen.module.css';
+import { usePostCommunity } from './hooks/queries';
 
 interface CommunityItem {
   post_id: number;
@@ -17,6 +18,7 @@ export default function CommunityScreen() {
   const [input, setInput] = useState('');
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
+  const { mutate: postCommunity } = usePostCommunity();
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
     useInfiniteQuery({
       queryKey: ['community'],
@@ -54,14 +56,14 @@ export default function CommunityScreen() {
         {isFetchingNextPage && <p>Loading more…</p>}
       </div>
       <Input
-        placeholder={'오늘 소감을 적어주세요'}
+        placeholder={'오늘의 한마디를 적어주세요'}
         value={input}
         onChange={(e) => {
           setInput(e.target.value);
         }}
         onKeyDown={async (e) => {
           if (e.key === 'Enter') {
-            await postCommunity({ message: input });
+            postCommunity(input);
             setInput('');
           }
         }}
