@@ -13,3 +13,4 @@ export { default as IcLeftArrow } from './left-arrow.svg?react';
 export { default as IcRightArrow } from './right-arrow.svg?react';
 export { default as IcProposal } from './proposal.svg?react';
 export { default as IcEnter } from './enter.svg?react';
+export { default as IcStudy } from './study.svg?react';

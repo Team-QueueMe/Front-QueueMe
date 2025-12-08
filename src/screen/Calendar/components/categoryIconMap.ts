@@ -1,13 +1,13 @@
 import type { ComponentType, SVGProps } from 'react';
 import type { Category as ApiCategory } from '../../../types';
-import { IcCalendar, IcList, IcProposal, IcUser } from '../../../asset/icon';
+import { IcCalendar, IcList, IcProposal, IcStudy } from '../../../asset/icon';
 
 export const CategoryIconMap: Record<
   ApiCategory,
   ComponentType<SVGProps<SVGSVGElement>>
 > = {
-  meeting: IcUser,
-  study: IcList,
+  meeting: IcCalendar,
+  study: IcStudy,
   event: IcProposal,
-  etc: IcCalendar,
+  etc: IcList,
 };
