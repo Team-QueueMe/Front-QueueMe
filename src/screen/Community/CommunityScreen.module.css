@@ -27,3 +27,13 @@
   z-index: 10;
   border: white 1px solid;
 }
+
+.enterIcon {
+  width: 24px;
+  height: 24px;
+}
+
+button:disabled .enterIcon {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
