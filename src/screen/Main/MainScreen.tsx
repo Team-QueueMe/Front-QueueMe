@@ -10,7 +10,7 @@ export default function MainScreen() {
 
   return (
     <div className={styles.wrapper}>
-      <AIReport />
+      <AIReport tasks={tasks ?? []} />
       <div className={styles.progressWrapper}>
         <h2 className={styles.progressTitle}>Overall Progress</h2>
         <p className={styles.progressPercentage}>

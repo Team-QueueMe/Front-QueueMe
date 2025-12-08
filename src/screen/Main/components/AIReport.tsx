@@ -4,8 +4,13 @@ import {
   useAcceptRecommendation,
   useGetRecommendation,
 } from '../hooks/queries';
+import type { GetTaskResponse } from '../../../apis/main';
 
-export default function AIReport() {
+interface AIReportProps {
+  tasks: GetTaskResponse[];
+}
+
+export default function AIReport({ tasks }: AIReportProps) {
   const {
     data: recommendation,
     refetch: refetchGetRecommendation,
@@ -32,8 +37,9 @@ export default function AIReport() {
             <div className={styles.buttonContainer}>
               <Button
                 onClick={() => {
-                  const orderedIds =
-                    recommendation?.recommended_tasks?.map((t) => t.id) ?? [];
+                  const orderedIds = tasks?.map((t) => t.id) ?? [];
+                  console.log(orderedIds);
+
                   acceptRecommendation(orderedIds);
                 }}
               >
