@@ -1,21 +1,21 @@
 import type { GetTaskResponse } from '../../../apis/main';
+import { MIN_TODO_HEIGHT } from '../../../constants';
 import styles from './CalendarBody.module.css';
 
 interface TodoProps {
   todo: GetTaskResponse;
   top: number;
-  height: number;
   Icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
 }
 
-export default function Todo({ todo, top, height, Icon }: TodoProps) {
+export default function Todo({ todo, top, Icon }: TodoProps) {
   return (
     <article
       key={todo.id}
       className={`${styles.todoCard} ${
         todo.status === 'pending' ? styles.todoOutlined : ''
       }`}
-      style={{ top, height }}
+      style={{ top, height: MIN_TODO_HEIGHT }}
     >
       <Icon className={styles.icon} />
       <div>

@@ -8,6 +8,7 @@ import Todo from './Todo';
 import { useGetDailySummary } from '../hooks/queries';
 import { CategoryIconMap } from './categoryIconMap';
 import { IcProposal } from '../../../asset/icon';
+import { MIN_TODO_HEIGHT } from '../../../constants';
 
 interface CalendarBodyProps {
   date: string;
@@ -24,8 +25,8 @@ export default function CalendarBody({ date }: CalendarBodyProps) {
     if (tasks.length === 0) return map;
 
     const positions = tasks.map((t) => {
-      const { top, height } = getTodoPosition(t.created_at, t.updated_at);
-      return { id: t.id, top, height };
+      const { top } = getTodoPosition(t.created_at, t.updated_at);
+      return { id: t.id, top };
     });
 
     const minTop = Math.min(...positions.map((p) => p.top));
@@ -35,7 +36,7 @@ export default function CalendarBody({ date }: CalendarBodyProps) {
       const baseTop = p.top - minTop;
       const adjustedTop = Math.max(baseTop, currentBottom + TODO_VERTICAL_GAP);
       map.set(p.id, adjustedTop);
-      currentBottom = Math.max(currentBottom, adjustedTop + p.height);
+      currentBottom = Math.max(currentBottom, adjustedTop + MIN_TODO_HEIGHT);
     }
     return map;
   })();
@@ -51,21 +52,12 @@ export default function CalendarBody({ date }: CalendarBodyProps) {
       </div>
       <div className={styles.grid}>
         {todos?.tasks.map((todo) => {
-          const { top, height } = getTodoPosition(
-            todo.created_at,
-            todo.updated_at,
-          );
+          const { top } = getTodoPosition(todo.created_at, todo.updated_at);
           const Icon = CategoryIconMap[todo.category] ?? IcProposal;
           const topWithOffset = topOverrides.get(todo.id) ?? top;
 
           return (
-            <Todo
-              key={todo.id}
-              top={topWithOffset}
-              height={height}
-              Icon={Icon}
-              todo={todo}
-            />
+            <Todo key={todo.id} top={topWithOffset} Icon={Icon} todo={todo} />
           );
         })}
       </div>

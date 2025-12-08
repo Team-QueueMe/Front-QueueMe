@@ -30,14 +30,10 @@ export const parseTimeToMinutes = (time: string) => {
 
 export const getTodoPosition = (start: string, end: string) => {
   const startMinutes = parseTimeToMinutes(start);
-  const endMinutes = parseTimeToMinutes(end);
-
   const rawTop = (startMinutes - START_HOUR * 60) * PX_PER_MINUTE;
-  const rawHeight = Math.max(0, endMinutes - startMinutes) * PX_PER_MINUTE;
   const top = rawTop;
-  const height = Math.max(MIN_TODO_HEIGHT, rawHeight - TODO_VERTICAL_GAP);
 
-  return { top, height };
+  return { top };
 };
 
 export const formatHour = (hour: number) => {
