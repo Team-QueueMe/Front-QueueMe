@@ -6,6 +6,7 @@ import ProgressCard from './components/ProgressCard';
 import Input from '../../components/Input/Input';
 import styles from './CommunityScreen.module.css';
 import { usePostCommunity } from './hooks/queries';
+import { IcEnter } from '../../asset/icon';
 
 interface CommunityItem {
   post_id: number;
@@ -18,7 +19,7 @@ export default function CommunityScreen() {
   const [input, setInput] = useState('');
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
-  const { mutate: postCommunity } = usePostCommunity();
+  const { mutate: postCommunity, isPending } = usePostCommunity();
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
     useInfiniteQuery({
       queryKey: ['community'],
@@ -26,6 +27,20 @@ export default function CommunityScreen() {
       initialPageParam: 0,
       getNextPageParam: (lastPage) => lastPage.nextSkip,
     });
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (isPending) return;
+
+    const message = input.trim();
+    if (!message) return;
+
+    postCommunity(message, {
+      onSuccess: () => {
+        setInput('');
+      },
+    });
+  };
 
   useEffect(() => {
     if (!loadMoreRef.current) return;
@@ -55,20 +70,30 @@ export default function CommunityScreen() {
         <div ref={loadMoreRef} style={{ height: 40 }} />
         {isFetchingNextPage && <p>Loading more…</p>}
       </div>
-      <Input
-        placeholder={'오늘의 한마디를 적어주세요'}
-        value={input}
-        onChange={(e) => {
-          setInput(e.target.value);
-        }}
-        onKeyDown={async (e) => {
-          if (e.key === 'Enter') {
-            postCommunity(input);
-            setInput('');
+      <form onSubmit={handleSubmit}>
+        <Input
+          placeholder={'오늘의 한마디를 적어주세요'}
+          value={input}
+          onChange={(e) => {
+            setInput(e.target.value);
+          }}
+          className={styles.input}
+          rightIcon={
+            <button
+              type="submit"
+              aria-label="전송"
+              disabled={isPending || !input.trim()}
+              style={{
+                background: 'transparent',
+                border: 'none',
+                cursor: 'pointer',
+              }}
+            >
+              <IcEnter className={styles.enterIcon} />
+            </button>
           }
-        }}
-        className={styles.input}
-      />
+        />
+      </form>
     </div>
   );
 }
