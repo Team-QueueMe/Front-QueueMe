@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { port8001Routes } from '../constants/port';
+import { isCommunityPath } from '../constants/port';
 
 const defaultAxios = axios.create({
   baseURL: import.meta.env.VITE_BASE_URL,
@@ -19,10 +19,12 @@ const authAxios = axios.create({
 //route에 따라 적절한 baseURL 제공하기
 authAxios.interceptors.request.use((config) => {
   const url = config.url ?? '';
-  const shouldUse8001 = port8001Routes.some((route) => url.startsWith(route));
+  const isCommunityPage = isCommunityPath.some((route) =>
+    url.startsWith(route),
+  );
 
-  config.baseURL = shouldUse8001
-    ? 'http://localhost:8001'
+  config.baseURL = isCommunityPage
+    ? import.meta.env.VITE_COMMUNITY_BASE_URL
     : import.meta.env.VITE_BASE_URL;
   return config;
 });

@@ -1,1 +1,1 @@
-export const port8001Routes = Object.freeze(['/api/community']);
+export const isCommunityPath = Object.freeze(['/api/community']);
