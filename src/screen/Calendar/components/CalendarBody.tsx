@@ -20,14 +20,22 @@ export default function CalendarBody({ date }: CalendarBodyProps) {
   // 겹치는 태스크 등록 순서대로 위치 조정
   const topOverrides = (() => {
     const map = new Map<number, number>();
-    if (!todos?.tasks) return map;
+    const tasks = todos?.tasks ?? [];
+    if (tasks.length === 0) return map;
 
-    let currentBottom = -Infinity;
-    for (const t of todos.tasks) {
+    const positions = tasks.map((t) => {
       const { top, height } = getTodoPosition(t.created_at, t.updated_at);
-      const adjustedTop = Math.max(top, currentBottom + TODO_VERTICAL_GAP);
-      map.set(t.id, adjustedTop);
-      currentBottom = Math.max(currentBottom, adjustedTop + height);
+      return { id: t.id, top, height };
+    });
+
+    const minTop = Math.min(...positions.map((p) => p.top));
+
+    let currentBottom = -TODO_VERTICAL_GAP;
+    for (const p of positions) {
+      const baseTop = p.top - minTop;
+      const adjustedTop = Math.max(baseTop, currentBottom + TODO_VERTICAL_GAP);
+      map.set(p.id, adjustedTop);
+      currentBottom = Math.max(currentBottom, adjustedTop + p.height);
     }
     return map;
   })();
