@@ -1,9 +1,8 @@
-import React from 'react';
-
 import { login } from '../../apis';
 import Logo from '../../asset/image/logo.png';
-import Google from '../../asset/icon/google.png';
+import Google from '../../asset/image/google.png';
 import styles from './LoginScreen.module.css';
+import Button from '../../components/Button/Button';
 
 export default function LoginScreen() {
   return (
@@ -12,11 +11,10 @@ export default function LoginScreen() {
 
       <p className={styles.title}>Queue Me</p>
 
-      {/*버튼 컴포넌트 생기면 교체*/}
-      <div className={styles.button} onClick={login}>
+      <Button className={styles.button} onClick={login}>
         <img src={Google} alt="Google Logo" className={styles.buttonIcon} />
         <p className={styles.buttonText}>Google Login</p>
-      </div>
+      </Button>
     </div>
   );
 }
