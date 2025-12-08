@@ -30,7 +30,15 @@ export default function AIReport() {
             </h1>
             <p className={styles.description}>{task?.[0]?.description}</p>
             <div className={styles.buttonContainer}>
-              <Button onClick={() => acceptRecommendation()}>Accept</Button>
+              <Button
+                onClick={() => {
+                  const orderedIds =
+                    recommendation?.recommended_tasks?.map((t) => t.id) ?? [];
+                  acceptRecommendation(orderedIds);
+                }}
+              >
+                Accept
+              </Button>
               <Button
                 variant="secondary"
                 onClick={() => refetchGetRecommendation()}

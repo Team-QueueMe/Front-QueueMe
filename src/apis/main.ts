@@ -13,6 +13,7 @@ export interface GetTaskResponse {
   category: ApiCategory;
   due_date: string; // YYYY-MM-DD
   status: Status;
+  display_order: number;
   created_at: string; // ISO string
   updated_at: string; // ISO string
 }
@@ -83,10 +84,11 @@ export const postRecommendation =
     return response.data;
   };
 
-export const acceptRecommendation =
-  async (): Promise<AcceptRecommendationResponse> => {
-    const response = await authAxios.post('/api/schedule/accept', {
-      ordered_task_ids: [0],
-    });
-    return response.data;
-  };
+export const acceptRecommendation = async (
+  ordered_task_ids: number[],
+): Promise<AcceptRecommendationResponse> => {
+  const response = await authAxios.post('/api/schedule/accept', {
+    ordered_task_ids,
+  });
+  return response.data;
+};

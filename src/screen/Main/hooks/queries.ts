@@ -14,6 +14,12 @@ export const useGetTasks = () => {
   return useQuery({
     queryKey: ['getTasks'],
     queryFn: getTasks,
+    select: (data) =>
+      [...data].sort(
+        (a, b) =>
+          (a.display_order ?? Number.MAX_SAFE_INTEGER) -
+          (b.display_order ?? Number.MAX_SAFE_INTEGER),
+      ),
   });
 };
 
