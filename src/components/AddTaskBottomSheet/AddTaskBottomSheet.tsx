@@ -52,7 +52,6 @@ export default function AddTaskBottomSheet({
   return (
     <div className={styles.background} onClick={onClose}>
       <div className={styles.wrapper}>
-        <hr className={styles.divider} />
         <form
           className={styles.container}
           onSubmit={handleSubmit}
